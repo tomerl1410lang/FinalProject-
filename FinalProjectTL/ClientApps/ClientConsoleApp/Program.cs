@@ -10,6 +10,7 @@ namespace ClientConsoleApp
     {
         static void Main(string[] args)
         {
+
         }
     }
 }
