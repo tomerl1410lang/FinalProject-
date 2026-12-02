@@ -4,9 +4,16 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ClientConsoleApp.Model
+namespace Model
 {
-    internal class BaseEntity
+    public abstract class BaseEntity
     {
+        private int id;
+
+        public int Id
+        {
+            get { return id; }
+            set { id = value; }
+        }
     }
 }

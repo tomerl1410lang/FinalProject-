@@ -44,6 +44,17 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Model\BaseEntity.cs" />
+    <Compile Include="Model\Game.cs" />
+    <Compile Include="Model\GamesList.cs" />
+    <Compile Include="Model\Goal.cs" />
+    <Compile Include="Model\GoalsList.cs" />
+    <Compile Include="Model\PlayerProfile.cs" />
+    <Compile Include="Model\RatingHistory.cs" />
+    <Compile Include="Model\RatingHistoryList.cs" />
+    <Compile Include="Model\Reflection.cs" />
+    <Compile Include="Model\ReflectionsList.cs" />
+    <Compile Include="Model\User.cs" />
+    <Compile Include="Model\UserList.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
