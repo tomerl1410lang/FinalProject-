@@ -57,6 +57,13 @@
     <Compile Include="Model\UserList.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ViewModel\BaseDB.cs" />
+    <Compile Include="ViewModel\GameDB.cs" />
+    <Compile Include="ViewModel\GoalDB.cs" />
+    <Compile Include="ViewModel\PlayerProfileDB.cs" />
+    <Compile Include="ViewModel\RatingHistoryDB.cs" />
+    <Compile Include="ViewModel\ReflectionDB.cs" />
+    <Compile Include="ViewModel\UserDB.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
