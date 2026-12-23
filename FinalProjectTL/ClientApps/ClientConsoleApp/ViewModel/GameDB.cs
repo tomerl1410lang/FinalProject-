@@ -1,4 +1,4 @@
-﻿using ClientConsoleApp.ViewModel;
+﻿
 using Model;
 using System;
 using System.Collections.Generic;
@@ -58,6 +58,53 @@ namespace ViewModel
             command.CommandText = "SELECT * FROM dbo.GamesTbl WHERE UserID = @UserID ORDER BY PlayedAt DESC";
             command.Parameters.Add("@UserID", SqlDbType.Int).Value = userId;
             return new GamesList(base.Select());
+        }
+        protected override string CreateInsertSQL(BaseEntity entity)
+        {
+            Game game = entity as Game;
+
+            string opponentElo = game.OpponentElo.HasValue
+                ? game.OpponentElo.Value.ToString()
+                : "NULL";
+
+            string moves = game.MovesPgn == null
+                ? "NULL"
+                : $"N'{game.MovesPgn.Replace("'", "''")}'";
+
+            return $"INSERT INTO dbo.GamesTbl " +
+                   $"(UserID, PlayedAt, PlayerColor, OpponentElo, GameResult, MovesPgn, CreatedAt) " +
+                   $"VALUES ({game.User.Id}, '{game.PlayedAt:yyyy-MM-dd HH:mm:ss}', " +
+                   $"N'{game.PlayerColor}', {opponentElo}, N'{game.GameResult}', " +
+                   $"{moves}, '{game.CreatedAt:yyyy-MM-dd HH:mm:ss}')";
+        }
+
+        protected override string CreateUpdateSQL(BaseEntity entity)
+        {
+            Game game = entity as Game;
+
+            string opponentElo = game.OpponentElo.HasValue
+                ? game.OpponentElo.Value.ToString()
+                : "NULL";
+
+            string moves = game.MovesPgn == null
+                ? "NULL"
+                : $"N'{game.MovesPgn.Replace("'", "''")}'";
+
+            return $"UPDATE dbo.GamesTbl SET " +
+                   $"UserID = {game.User.Id}, " +
+                   $"PlayedAt = '{game.PlayedAt:yyyy-MM-dd HH:mm:ss}', " +
+                   $"PlayerColor = N'{game.PlayerColor}', " +
+                   $"OpponentElo = {opponentElo}, " +
+                   $"GameResult = N'{game.GameResult}', " +
+                   $"MovesPgn = {moves} " +
+                   $"WHERE GameID = {game.Id}";
+        }
+
+        protected override string CreateDeleteSQL(BaseEntity entity)
+        {
+            Game game = entity as Game;
+
+            return $"DELETE FROM dbo.GamesTbl WHERE GameID = {game.Id}";
         }
     }
 }

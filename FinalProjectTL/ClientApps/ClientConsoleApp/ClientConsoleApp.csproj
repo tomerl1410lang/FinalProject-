@@ -49,6 +49,7 @@
     <Compile Include="Model\Goal.cs" />
     <Compile Include="Model\GoalsList.cs" />
     <Compile Include="Model\PlayerProfile.cs" />
+    <Compile Include="Model\PlayerProfilesList.cs" />
     <Compile Include="Model\RatingHistory.cs" />
     <Compile Include="Model\RatingHistoryList.cs" />
     <Compile Include="Model\Reflection.cs" />
@@ -70,6 +71,9 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Queries\CreateChessPathDB.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

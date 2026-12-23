@@ -67,5 +67,72 @@ namespace ViewModel
                 return list[0] as Reflection;
             return null;
         }
+
+        protected override string CreateInsertSQL(BaseEntity entity)
+        {
+            Reflection reflection = entity as Reflection;
+
+            string fields =
+                $"GameID = {reflection.Game.Id}";
+
+            string whatWentWell = reflection.WhatWentWell == null ? "NULL" :
+                $"N'{reflection.WhatWentWell.Replace("'", "''")}'";
+
+            string difficulties = reflection.Difficulties == null ? "NULL" :
+                $"N'{reflection.Difficulties.Replace("'", "''")}'";
+
+            string mainMistake = reflection.MainMistake == null ? "NULL" :
+                $"N'{reflection.MainMistake.Replace("'", "''")}'";
+
+            string lessonLearned = reflection.LessonLearned == null ? "NULL" :
+                $"N'{reflection.LessonLearned.Replace("'", "''")}'";
+
+            string nextTimeFocus = reflection.NextTimeFocus == null ? "NULL" :
+                $"N'{reflection.NextTimeFocus.Replace("'", "''")}'";
+
+            return $"INSERT INTO dbo.ReflectionsTbl " +
+                   $"(GameID, WhatWentWell, Difficulties, MainMistake, LessonLearned, NextTimeFocus) " +
+                   $"VALUES ({reflection.Game.Id}, {whatWentWell}, {difficulties}, " +
+                   $"{mainMistake}, {lessonLearned}, {nextTimeFocus})";
+        }
+
+        protected override string CreateUpdateSQL(BaseEntity entity)
+        {
+            Reflection reflection = entity as Reflection;
+
+            string whatWentWell = reflection.WhatWentWell == null ? "NULL" :
+                $"N'{reflection.WhatWentWell.Replace("'", "''")}'";
+
+            string difficulties = reflection.Difficulties == null ? "NULL" :
+                $"N'{reflection.Difficulties.Replace("'", "''")}'";
+
+            string mainMistake = reflection.MainMistake == null ? "NULL" :
+                $"N'{reflection.MainMistake.Replace("'", "''")}'";
+
+            string lessonLearned = reflection.LessonLearned == null ? "NULL" :
+                $"N'{reflection.LessonLearned.Replace("'", "''")}'";
+
+            string nextTimeFocus = reflection.NextTimeFocus == null ? "NULL" :
+                $"N'{reflection.NextTimeFocus.Replace("'", "''")}'";
+
+            return $"UPDATE dbo.ReflectionsTbl SET " +
+                   $"GameID = {reflection.Game.Id}, " +
+                   $"WhatWentWell = {whatWentWell}, " +
+                   $"Difficulties = {difficulties}, " +
+                   $"MainMistake = {mainMistake}, " +
+                   $"LessonLearned = {lessonLearned}, " +
+                   $"NextTimeFocus = {nextTimeFocus}, " +
+                   $"UpdatedAt = SYSDATETIME() " +
+                   $"WHERE ReflectionID = {reflection.Id}";
+        }
+
+        protected override string CreateDeleteSQL(BaseEntity entity)
+        {
+            Reflection reflection = entity as Reflection;
+
+            return $"DELETE FROM dbo.ReflectionsTbl " +
+                   $"WHERE ReflectionID = {reflection.Id}";
+        }
+
     }
 }

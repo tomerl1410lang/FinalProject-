@@ -1,4 +1,4 @@
-﻿using ClientConsoleApp.ViewModel;
+﻿
 using Model;
 using System;
 using System.Collections.Generic;
@@ -58,6 +58,39 @@ namespace ViewModel
                 return list[0] as PlayerProfile;
             return null;
         }
+        protected override string CreateInsertSQL(BaseEntity entity)
+        {
+            PlayerProfile profile = entity as PlayerProfile;
+
+            string chessStyle = profile.ChessStyle.Replace("'", "''");
+
+            return $"INSERT INTO dbo.PlayerProfilesTbl " +
+                   $"(UserID, ChessStyle, DailyGameTarget) " +
+                   $"VALUES ({profile.User.Id}, N'{chessStyle}', " +
+                   $"{profile.DailyGameTarget})";
+        }
+
+        protected override string CreateUpdateSQL(BaseEntity entity)
+        {
+            PlayerProfile profile = entity as PlayerProfile;
+
+            string chessStyle = profile.ChessStyle.Replace("'", "''");
+
+            return $"UPDATE dbo.PlayerProfilesTbl SET " +
+                   $"UserID = {profile.User.Id}, " +
+                   $"ChessStyle = N'{chessStyle}', " +
+                   $"DailyGameTarget = {profile.DailyGameTarget} " +
+                   $"WHERE ProfileID = {profile.Id}";
+        }
+
+        protected override string CreateDeleteSQL(BaseEntity entity)
+        {
+            PlayerProfile profile = entity as PlayerProfile;
+
+            return $"DELETE FROM dbo.PlayerProfilesTbl " +
+                   $"WHERE ProfileID = {profile.Id}";
+        }
     }
+
 }
 

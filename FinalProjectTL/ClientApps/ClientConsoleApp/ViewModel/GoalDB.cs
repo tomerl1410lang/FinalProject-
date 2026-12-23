@@ -1,4 +1,4 @@
-﻿using ClientConsoleApp.ViewModel;
+﻿
 using Model;
 using System;
 using System.Collections.Generic;
@@ -67,5 +67,51 @@ namespace ViewModel
             command.Parameters.Add("@UserID", SqlDbType.Int).Value = userId;
             return new GoalsList(base.Select());
         }
+
+        protected override string CreateInsertSQL(BaseEntity entity)
+        {
+            Goal goal = entity as Goal;
+
+            string endDate = goal.EndDate.HasValue
+                ? $"'{goal.EndDate.Value:yyyy-MM-dd}'"
+                : "NULL";
+
+            string goalType = goal.GoalType.Replace("'", "''");
+
+            return $"INSERT INTO dbo.GoalsTbl " +
+                   $"(UserID, GoalType, TargetValue, StartDate, EndDate, IsActive, IsCompleted) " +
+                   $"VALUES ({goal.User.Id}, N'{goalType}', {goal.TargetValue}, " +
+                   $"'{goal.StartDate:yyyy-MM-dd}', {endDate}, " +
+                   $"{(goal.IsActive ? 1 : 0)}, {(goal.IsCompleted ? 1 : 0)})";
+        }
+
+        protected override string CreateUpdateSQL(BaseEntity entity)
+        {
+            Goal goal = entity as Goal;
+
+            string endDate = goal.EndDate.HasValue
+                ? $"'{goal.EndDate.Value:yyyy-MM-dd}'"
+                : "NULL";
+
+            string goalType = goal.GoalType.Replace("'", "''");
+
+            return $"UPDATE dbo.GoalsTbl SET " +
+                   $"UserID = {goal.User.Id}, " +
+                   $"GoalType = N'{goalType}', " +
+                   $"TargetValue = {goal.TargetValue}, " +
+                   $"StartDate = '{goal.StartDate:yyyy-MM-dd}', " +
+                   $"EndDate = {endDate}, " +
+                   $"IsActive = {(goal.IsActive ? 1 : 0)}, " +
+                   $"IsCompleted = {(goal.IsCompleted ? 1 : 0)} " +
+                   $"WHERE GoalID = {goal.Id}";
+        }
+
+        protected override string CreateDeleteSQL(BaseEntity entity)
+        {
+            Goal goal = entity as Goal;
+
+            return $"DELETE FROM dbo.GoalsTbl WHERE GoalID = {goal.Id}";
+        }
+
     }
 }

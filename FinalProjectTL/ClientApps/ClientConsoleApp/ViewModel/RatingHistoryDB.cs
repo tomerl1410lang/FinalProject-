@@ -1,4 +1,4 @@
-﻿using ClientConsoleApp.ViewModel;
+﻿using ViewModel;
 using Model;
 using System;
 using System.Collections.Generic;
@@ -58,6 +58,48 @@ namespace ViewModel
             command.CommandText = "SELECT * FROM dbo.RatingHistoryTbl WHERE UserID = @UserID ORDER BY RecordedAt";
             command.Parameters.Add("@UserID", SqlDbType.Int).Value = userId;
             return new RatingHistoryList(base.Select());
+        }
+
+        protected override string CreateInsertSQL(BaseEntity entity)
+        {
+            RatingHistory rating = entity as RatingHistory;
+
+            string gameId = rating.Game == null
+                ? "NULL" : rating.Game.Id.ToString();
+
+            string notes = rating.Notes == null
+                ? "NULL" : $"N'{rating.Notes.Replace("'", "''")}'";
+
+            return $"INSERT INTO dbo.RatingHistoryTbl " +
+                   $"(UserID, GameID, EloRating, Notes) " +
+                   $"VALUES ({rating.User.Id}, {gameId}, " +
+                   $"{rating.EloRating}, {notes})";
+        }
+
+        protected override string CreateUpdateSQL(BaseEntity entity)
+        {
+            RatingHistory rating = entity as RatingHistory;
+
+            string gameId = rating.Game == null
+                ? "NULL" : rating.Game.Id.ToString();
+
+            string notes = rating.Notes == null
+                ? "NULL" : $"N'{rating.Notes.Replace("'", "''")}'";
+
+            return $"UPDATE dbo.RatingHistoryTbl SET " +
+                   $"UserID = {rating.User.Id}, " +
+                   $"GameID = {gameId}, " +
+                   $"EloRating = {rating.EloRating}, " +
+                   $"Notes = {notes} " +
+                   $"WHERE RatingHistoryID = {rating.Id}";
+        }
+
+        protected override string CreateDeleteSQL(BaseEntity entity)
+        {
+            RatingHistory rating = entity as RatingHistory;
+
+            return $"DELETE FROM dbo.RatingHistoryTbl " +
+                   $"WHERE RatingHistoryID = {rating.Id}";
         }
     }
 }

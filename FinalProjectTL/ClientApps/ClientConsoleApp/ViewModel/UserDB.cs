@@ -70,5 +70,47 @@ namespace ViewModel
                 return list[0] as User;
             return null;
         }
+      
+
+        protected override string CreateInsertSQL(BaseEntity entity)
+        {
+            User user = entity as User;
+
+            string username = user.Username.Replace("'", "''");
+            string email = user.Email.Replace("'", "''");
+            string passwordHash = user.PasswordHash.Replace("'", "''");
+            string role = user.UserRole.Replace("'", "''");
+
+            return $"INSERT INTO dbo.UsersTbl " +
+                   $"(Username, Email, PasswordHash, UserRole, IsActive) " +
+                   $"VALUES (N'{username}', N'{email}', N'{passwordHash}', " +
+                   $"N'{role}', {(user.IsActive ? 1 : 0)})";
+        }
+
+        protected override string CreateUpdateSQL(BaseEntity entity)
+        {
+            User user = entity as User;
+
+            string username = user.Username.Replace("'", "''");
+            string email = user.Email.Replace("'", "''");
+            string passwordHash = user.PasswordHash.Replace("'", "''");
+            string role = user.UserRole.Replace("'", "''");
+
+            return $"UPDATE dbo.UsersTbl SET " +
+                   $"Username = N'{username}', " +
+                   $"Email = N'{email}', " +
+                   $"PasswordHash = N'{passwordHash}', " +
+                   $"UserRole = N'{role}', " +
+                   $"IsActive = {(user.IsActive ? 1 : 0)} " +
+                   $"WHERE UserID = {user.Id}";
+        }
+
+        protected override string CreateDeleteSQL(BaseEntity entity)
+        {
+            User user = entity as User;
+
+            return $"DELETE FROM dbo.UsersTbl WHERE UserID = {user.Id}";
+        }
+
     }
 }
